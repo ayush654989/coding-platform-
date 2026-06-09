@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CodeMastery</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Primary navigation">
+            <div class="brand">
+                <span class="brand-mark">CM</span>
+                <div>
+                    <strong>CodeMastery</strong>
+                    <small>Practice Platform</small>
+                </div>
+            </div>
+            <nav class="side-nav">
+                <a class="active" href="#dashboard">Dashboard</a>
+                <a href="#problems">Problems</a>
+                <a href="#workspace">Workspace</a>
+                <a href="#submissions">Submissions</a>
+                <a href="#leaderboard">Leaderboard</a>
+            </nav>
+            <div class="streak-box">
+                <span>Current streak</span>
+                <strong>7 days</strong>
+                <div class="streak-dots" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+            </div>
+        </aside>
+
+        <div class="page">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">Java + Spring Boot + SQL</p>
+                    <h1>Practice, submit, improve.</h1>
+                </div>
+                <div class="top-actions">
+                    <label class="search-box">
+                        <span>Search</span>
+                        <input id="problemSearch" type="search" placeholder="Search problems or tags">
+                    </label>
+                    <div class="profile-chip">
+                        <span>A</span>
+                        <div>
+                            <strong>Ayush</strong>
+                            <small>Developer</small>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main>
+                <section id="dashboard" class="dashboard-grid" aria-label="Dashboard">
+                    <article class="metric-card">
+                        <small>Total problems</small>
+                        <strong id="totalProblems">0</strong>
+                        <span>Across all levels</span>
+                    </article>
+                    <article class="metric-card">
+                        <small>Submissions</small>
+                        <strong id="totalSubmissions">0</strong>
+                        <span>Stored in SQL</span>
+                    </article>
+                    <article class="metric-card">
+                        <small>Accepted</small>
+                        <strong id="acceptedSubmissions">0</strong>
+                        <span>Successful attempts</span>
+                    </article>
+                    <article class="metric-card">
+                        <small>Acceptance</small>
+                        <strong id="acceptanceRate">0%</strong>
+                        <span>Current rate</span>
+                    </article>
+                    <article class="progress-panel">
+                        <div class="panel-heading">
+                            <h2>Problem Progress</h2>
+                            <span id="problemCountLabel">0 listed</span>
+                        </div>
+                        <div class="level-bars">
+                            <div>
+                                <span>Easy</span>
+                                <meter id="easyMeter" min="0" max="15" value="0"></meter>
+                                <strong id="easyCount">0/15</strong>
+                            </div>
+                            <div>
+                                <span>Medium</span>
+                                <meter id="mediumMeter" min="0" max="15" value="0"></meter>
+                                <strong id="mediumCount">0/15</strong>
+                            </div>
+                            <div>
+                                <span>Hard</span>
+                                <meter id="hardMeter" min="0" max="15" value="0"></meter>
+                                <strong id="hardCount">0/15</strong>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="daily-panel">
+                        <div>
+                            <small>Daily Challenge</small>
+                            <h2 id="dailyTitle">Loading...</h2>
+                            <p id="dailyMeta">Pick a problem to begin.</p>
+                        </div>
+                        <button id="startDaily" type="button">Start</button>
+                    </article>
+                </section>
+
+                <section id="problems" class="problem-board">
+                    <div class="board-header">
+                        <div>
+                            <p class="eyebrow">Problemset</p>
+                            <h2>Choose a challenge</h2>
+                        </div>
+                        <div class="filters" role="tablist" aria-label="Difficulty filters">
+                            <button class="filter-tab active" type="button" data-difficulty="">All</button>
+                            <button class="filter-tab" type="button" data-difficulty="EASY">Easy</button>
+                            <button class="filter-tab" type="button" data-difficulty="MEDIUM">Medium</button>
+                            <button class="filter-tab" type="button" data-difficulty="HARD">Hard</button>
+                        </div>
+                    </div>
+                    <div class="problem-table">
+                        <div class="table-head">
+                            <span>Problem</span>
+                            <span>Difficulty</span>
+                            <span>Tags</span>
+                            <span>Tests</span>
+                        </div>
+                        <div id="problemList" class="problem-list"></div>
+                    </div>
+                </section>
+
+                <section id="workspace" class="workspace">
+                    <article class="problem-detail">
+                        <div class="problem-title-row">
+                            <div>
+                                <p id="activeDifficulty" class="badge">Easy</p>
+                                <h2 id="activeTitle">Loading...</h2>
+                            </div>
+                            <div id="activeTags" class="tags"></div>
+                        </div>
+                        <p id="activeStatement"></p>
+                        <div class="spec-grid">
+                            <section>
+                                <h3>Input</h3>
+                                <p id="activeInput"></p>
+                            </section>
+                            <section>
+                                <h3>Output</h3>
+                                <p id="activeOutput"></p>
+                            </section>
+                        </div>
+                        <section class="constraints">
+                            <h3>Constraints</h3>
+                            <p id="activeConstraints"></p>
+                        </section>
+                        <div id="sampleTests" class="samples"></div>
+                    </article>
+
+                    <form id="submitForm" class="editor-panel">
+                        <div class="editor-toolbar">
+                            <div class="toolbar-left">
+                                <input id="authorName" name="authorName" value="guest" maxlength="80" aria-label="Author name">
+                                <select id="language" name="language" aria-label="Language">
+                                    <option>Java</option>
+                                    <option>C++</option>
+                                    <option>Python</option>
+                                </select>
+                            </div>
+                            <div class="toolbar-right">
+                                <button id="resetCode" class="ghost-button" type="button">Reset</button>
+                                <button type="submit">Submit</button>
+                            </div>
+                        </div>
+                        <div class="editor-tabs">
+                            <span class="active">Solution.java</span>
+                            <span>Notes.md</span>
+                            <span>Console</span>
+                        </div>
+                        <textarea id="sourceCode" name="sourceCode" spellcheck="false" aria-label="Source code"></textarea>
+                        <p id="resultMessage" class="result-message"></p>
+                    </form>
+                </section>
+
+                <section class="bottom-grid">
+                    <article id="submissions" class="submissions panel">
+                        <div class="panel-heading">
+                            <div>
+                                <p class="eyebrow">Activity</p>
+                                <h2>Recent Submissions</h2>
+                            </div>
+                            <button id="refreshSubmissions" class="ghost-button" type="button">Refresh</button>
+                        </div>
+                        <div id="submissionList" class="submission-list"></div>
+                    </article>
+
+                    <article id="leaderboard" class="leaderboard panel">
+                        <div class="panel-heading">
+                            <div>
+                                <p class="eyebrow">Rankings</p>
+                                <h2>Leaderboard</h2>
+                            </div>
+                            <span>Weekly</span>
+                        </div>
+                        <div id="leaderboardList" class="leaderboard-list"></div>
+                    </article>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
